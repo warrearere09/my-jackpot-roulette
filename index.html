@@ -1,0 +1,44 @@
+<div style="background: #fff3cd; padding: 10px; text-align: center; border-bottom: 1px solid #ffeeba;">
+    📢 <b>체험 페이지입니다!</b> 방송에 적용하시려면 이 페이지를 띄워두고, 
+    OBS에는 <b>overlay.html</b> 주소를 넣어주세요.
+</div>
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>룰렛 관리자 패널</title>
+</head>
+<body>
+    <div id="admin-panel">
+        <h2>🎰 룰렛 설정 (관리자)</h2>
+        <div class="setting-group">
+            최소 후원 금액: <input type="number" id="min-don"> 원<br>
+            등급 확률(%): 
+            1성 <input type="number" id="p-star1">
+            2성 <input type="number" id="p-star2">
+            3성 <input type="number" id="p-star3">
+        </div>
+
+        <div class="setting-group">
+            <select id="add-grade">
+                <option value="star1">1성</option>
+                <option value="star2">2성</option>
+                <option value="star3">3성</option>
+            </select>
+            <input type="text" id="opt-name" placeholder="항목 이름">
+            <input type="number" id="opt-weight" placeholder="가중치">
+            <button onclick="addOption()">항목 추가</button>
+        </div>
+        
+        <div id="option-list"></div>
+
+        <div style="margin-top:20px; border-top:1px solid #ccc; padding-top:10px;">
+            <button onclick="saveAndApply()" style="background:#2ed573; color:white;">설정 저장하기</button>
+            <button onclick="onDonation(5000)" style="background:#ff4757; color:white;">테스트(5,000원 신호 보내기)</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
